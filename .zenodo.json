@@ -1,0 +1,78 @@
+{
+  "title": "Two-Sided Multiplicative Loewner-Order Comparison for Truncated Matrix Neumann Series",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a self-contained, fully machine-checked proof in Lean 4 of the two-sided multiplicative Loewner-order comparison and exact infimum attainment for truncated matrix Neumann series (MathOverflow Question 281713; formalized as OMA.S_mo_281713.main). For any positive semidefinite complex Hermitian matrices A, B in M_n(C) with l2 operator norms ||A||_2 < 1 and ||B||_2 < 1, let A_t = sum_{k=0}^t A^k, B_t = sum_{k=0}^t B^k, A_inf = sum_{k=0}^inf A^k = (I - A)^{-1}, B_inf = (I - B)^{-1}, and define gamma(X, Y) = inf{c >= 1 : X <= c Y} in the Loewner partial order. We prove that g_t = gamma(A_t, B_t) and g_inf = gamma(A_inf, B_inf) are least elements of their feasible scaling sets and satisfy the non-asymptotic, constant-free two-sided estimate (1 - ||A||_2^{t+1}) g_inf <= g_t <= g_inf / (1 - ||B||_2^{t+1}) for every t in N.</p><p><strong>Proof Method & Structural Findings:</strong> Using Mathlib's spectral theorem and C*-norm unitary invariance, we diagonalize both finite and infinite Neumann sums to establish a four-part Loewner envelope I <= A_t <= A_inf <= (1 - ||A||_2)^{-1} I and (1 - ||A||_2^{t+1}) A_inf <= A_t. Representing scales(X, Y) as an intersection of closed half-lines indexed by quadratic forms v* X v <= c (v* Y v) proves topological closedness and infimum attainment via IsClosed.csInf_mem. Remarkably, the epsilon-proximity hypothesis (1 - eps)(I - B) <= I - A <= (1 + eps)(I - B) is completely unnecessary for comparing g_t with g_inf, entering only via Loewner-Heinz operator antitonicity to bound g_inf <= (1 - eps)^{-1}. We further prove commuting monotonicity (AB = BA => g_0 <= g_1 <= ... <= g_inf) and exhibit an explicit rational Pythagorean 9-40-41 non-commuting 2x2 pair where g_t strictly overshoots g_inf.</p><p><strong>Verification:</strong> Complete 390-line (21,156-byte) Lean 4.33.1 + Mathlib formalization (OMA.solution; 13 theorems/lemmas; zero sorry, zero axiom, zero native_decide), independently cross-checked in 0.085 s by a zero-dependency pure-Python verifier across 12 matrix pairs in dimensions 2-4 (144 pair-horizon checks, 1,152 Loewner spectral checks, and 300 Cholesky IsLeast certificates).</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "matrix Neumann series",
+    "Loewner partial order",
+    "positive semidefinite matrices",
+    "spectral approximation",
+    "operator monotonicity",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/281713",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Daniel86 on MathOverflow 281713 (September 21, 2017; comment discussion by RaphaelB4 and user100927); formalized in Lean 4 by @marcusbuffett as OMA.S_mo_281713.main in lefttosolve2/open-math-agents. Proof SHA-256: d427db0c54090a7ed6ac12d2d3b61003b3c12354c2a2c8d6b2945a7fc3a5c0a1."
+}

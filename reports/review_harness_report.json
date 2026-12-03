@@ -1,0 +1,124 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (d427db0c54090a7ed6ac12d2d3b61003b3c12354c2a2c8d6b2945a7fc3a5c0a1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (bd6de7acb87842171703dc19b861a78a5bfbeaf6149a4d9c014840b7c9863005)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (390)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (21{,}156)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement lines (32)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement bytes (1{,}220)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (13)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Matrix pairs tested (12)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total pair-horizon checks (144)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total partialSum_bounds Loewner checks (1{,}152)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total Cholesky IsLeast certificates (300)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (13 proof + 6 statement decls)",
+      "pass": true,
+      "missing_proof": [],
+      "missing_stmt": [],
+      "missing_in_tex": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Daniel86, RaphaelB4, @marcusbuffett, and notes near-singular scope",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda and Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 413768
+      }
+    }
+  }
+}

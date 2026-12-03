@@ -1,0 +1,265 @@
+{
+  "generated_at_utc": "2026-12-03T07:27:13Z",
+  "problem_id": "mo-281713",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "pending_api_status": "unavailable (HTTP Error 503: Service Unavailable)",
+    "competing_pending_prs": {},
+    "pending_as_of": null,
+    "github_prs_matching_id": [
+      {
+        "number": 127312,
+        "title": "mo-281713",
+        "state": "open",
+        "user": "marcusbuffett",
+        "created_at": "2026-11-30T00:27:11Z"
+      },
+      {
+        "number": 185284,
+        "title": "[batch] 1 files: mo-281713",
+        "state": "open",
+        "user": "h1neolzr7f",
+        "created_at": "2026-12-02T20:46:30Z"
+      },
+      {
+        "number": 186013,
+        "title": "[batch] 51 files: mo-138279, mo-140950, mo-157673, mo-158437, mo-167379, mo-169091, mo-186083, mo-195212, mo-211000, mo-212890, mo-214771, mo-250634, mo-259813, mo-260424, mo-26365, mo-...",
+        "state": "open",
+        "user": "tnr00071",
+        "created_at": "2026-12-03T03:45:34Z"
+      },
+      {
+        "number": 127285,
+        "title": "mo-281713",
+        "state": "closed",
+        "user": "marcusbuffett",
+        "created_at": "2026-11-30T00:26:42Z"
+      },
+      {
+        "number": 171905,
+        "title": "[batch] 100 statements with their proofs (20261201-173838-01)",
+        "state": "closed",
+        "user": "AndrewG179",
+        "created_at": "2026-12-01T17:39:00Z"
+      }
+    ]
+  },
+  "zenodo_records": [
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.1109/TAC.2021.3110809",
+      "title": "Nonlinear Model Reduction in the Loewner Framework",
+      "publication_date": "2021-09-08",
+      "creators": [
+        "Simard, Joel D.; Astolfi, Alessandro"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.1109/CDC40024.2019.9030223",
+      "title": "An Interconnection-Based Interpretation of the Loewner Matrices",
+      "publication_date": "2019-12-11",
+      "creators": [
+        "Simard, Joel D.; Astolfi, Alessandro"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.1016/j.ifacol.2020.12.1578",
+      "title": "Loewner Functions for Linear Time-Varying Systems with Applications to Model Reduction",
+      "publication_date": "2020-07-11",
+      "creators": [
+        "Simard, Joel D.; Astolfi, Alessandro"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.1109/CDC49753.2023.10383794",
+      "title": "Model Reduction in the Loewner Framework for Second-Order Network Systems On Graphs",
+      "publication_date": "2023-12-13",
+      "creators": [
+        "Moreschini, Alessio",
+        "Simard, Joel D.",
+        "Astolfi, Alessandro"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.1109/CDC51059.2022.9992912",
+      "title": "Loewner Functions for a Class of Nonlinear Differential-Algebraic Systems",
+      "publication_date": "2022-12-06",
+      "creators": [
+        "Simard, Joel D.; Astolfi, Alessandro"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.5281/zenodo.7358813",
+      "title": "Code, Data and Results for Numerical Experiments in \"Structured barycentric forms for interpolation-based data-driven reduced modeling of second-order systems\"",
+      "publication_date": "2023-03-22",
+      "creators": [
+        "Werner, Steffen. W. R."
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.5281/zenodo.14173432",
+      "title": "A tutorial for the improved Loewner Framework for modal analysis",
+      "publication_date": "2024-11-16",
+      "creators": [
+        "Gabriele Dessena"
+      ]
+    },
+    {
+      "query": "\"matrix Neumann series\" \"Loewner\"",
+      "doi": "10.5281/zenodo.14283249",
+      "title": "Adaptive Frequency Sweep Toolbox Using  Pradovera's Algorithm for Matlab RF PCB Toolbox 1.0",
+      "publication_date": "2024-12-05",
+      "creators": [
+        "SHILPA T N",
+        "Sinha, Rakesh"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-281713",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "Fast Randomized Entropically Regularized Semidefinite Programming",
+      "year": 2026,
+      "doi": "https://doi.org/10.1137/25m1773982",
+      "authors": [
+        "Michael Lindsey"
+      ]
+    },
+    {
+      "title": "Majorizations and inequalities in matrix theory",
+      "year": 1994,
+      "doi": "https://doi.org/10.1016/0024-3795(94)90341-7",
+      "authors": [
+        "T. Andô"
+      ]
+    },
+    {
+      "title": "On the sign patterns of entrywise positivity preservers in fixed dimension",
+      "year": 2021,
+      "doi": "https://doi.org/10.1353/ajm.2021.0049",
+      "authors": [
+        "Apoorva Khare",
+        "Terence Tao"
+      ]
+    },
+    {
+      "title": "Functional calculi, positivity, and convolution of matrices",
+      "year": 2026,
+      "doi": "https://doi.org/10.1016/j.jmaa.2026.130934",
+      "authors": [
+        "Javad Mashreghi",
+        "Mostafa Nasri",
+        "Prateek Kumar Vishwakarma"
+      ]
+    },
+    {
+      "title": "A Panorama of Positivity. I: Dimension Free",
+      "year": 2019,
+      "doi": "https://doi.org/10.1007/978-3-030-14640-5_5",
+      "authors": [
+        "Alexander C. R. Belton",
+        "Dominique Guillot",
+        "Apoorva Khare",
+        "Mihai Putinar"
+      ]
+    },
+    {
+      "title": "Matrix monotonicity and concavity of the principal pivot transform",
+      "year": 2023,
+      "doi": "https://doi.org/10.1016/j.laa.2023.11.016",
+      "authors": [
+        "Kenneth Beard",
+        "Aaron Welters"
+      ]
+    }
+  ]
+}

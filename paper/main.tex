@@ -1,0 +1,811 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.68in,bottom=0.68in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.95}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Mat}{\mathcal{M}_n(\mathbb{C})}
+\newcommand{\Herm}{\mathcal{H}_n(\mathbb{C})}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{Two-Sided Multiplicative Loewner-Order Comparison\\ for Truncated Matrix Neumann Series}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner}{\code{github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A, B \in \Mat$ be positive semidefinite complex Hermitian matrices with $\ell^2$ operator norms $\|A\|_2 < 1$ and $\|B\|_2 < 1$. For each truncation horizon $t \in \N$, consider the finite matrix Neumann sums $A_t = \sum_{k=0}^{t} A^k$ and $B_t = \sum_{k=0}^{t} B^k$ together with their infinite limits $A_\infty = \sum_{k=0}^{\infty} A^k = (I - A)^{-1}$ and $B_\infty = \sum_{k=0}^{\infty} B^k = (I - B)^{-1}$. Motivated by MathOverflow Question~281713 (posed by \code{Daniel86} and formalized in Lean~4 by \code{@marcusbuffett} as \code{OMA.S_mo_281713.main}), we study the optimal Loewner-order comparison factors
+\[
+  \gamma(X, Y) = \inf\{c \in \R : 1 \le c \text{ and } X \preceq c\,Y\},
+  \qquad g_t = \gamma(A_t, B_t),
+  \qquad g_\infty = \gamma(A_\infty, B_\infty).
+\]
+We present a self-contained, fully machine-checked proof (\code{OMA.solution}) in Lean~4 establishing both exact infimum attainment ($g_t$ and $g_\infty$ are least elements of their respective feasible scaling sets) and the non-asymptotic, constant-free two-sided multiplicative comparison
+\[
+  \bigl(1 - \|A\|_2^{t+1}\bigr)\,g_\infty \;\le\; g_t \;\le\; \frac{g_\infty}{1 - \|B\|_2^{t+1}}
+  \qquad (\forall t \in \N).
+\]
+Our formal proof reveals an instructive structural feature: the two-sided spectral proximity hypothesis $(1-\varepsilon)(I - B) \preceq I - A \preceq (1+\varepsilon)(I - B)$ of MathOverflow~281713 is \emph{entirely unnecessary} for comparing $g_t$ with $g_\infty$; it enters solely via L{\"o}wner--Heinz operator antitonicity of matrix inversion to bound $g_\infty \le (1-\varepsilon)^{-1}$. We prove that $g_t$ is always monotone non-decreasing when $A$ and $B$ commute, whereas non-commuting pairs can strictly overshoot $g_\infty$ already in minimal dimension $n = 2$ via an explicit rational Pythagorean $9$--$40$--$41$ construction. The complete $390$-line ($21{,}156$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($13$ theorems and lemmas; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked in $0.085\text{ s}$ by a zero-dependency Python verifier across $12$ matrix pairs in dimensions $2$--$4$ ($144$ pair-horizon checks, $1{,}152$ Loewner-order spectral checks, and $300$ Cholesky infimum certificates).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Matrix Neumann series; Loewner partial order; Positive semidefinite matrices; Spectral approximation; Operator monotonicity; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 15A45 (Primary); 15B57, 47A63, 65F10, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+Comparing matrix functions in the Loewner partial order~\cite{loewner1934uber,heinz1951beitrage,bhatia1997matrix,bhatia2007positive,horn2012matrix}---where $X \preceq Y$ means that $Y - X$ is Hermitian positive semidefinite---is a central tool across matrix analysis, operator theory, and numerical linear algebra. In particular, spectral sparsification and iterative linear system solvers~\cite{spielman2011spectral} frequently relate two positive semidefinite contractions $0 \preceq A, B \prec I$ through a two-sided spectral approximation of their Laplacian-like complements $I - A$ and $I - B$:
+\begin{equation}
+  \label{eq:eps-approx}
+  (1 - \varepsilon)(I - B) \;\preceq\; I - A \;\preceq\; (1 + \varepsilon)(I - B)
+  \qquad (0 \le \varepsilon < 1).
+\end{equation}
+Because matrix inversion $X \mapsto X^{-1}$ is operator-antitone on positive definite matrices~\cite{loewner1934uber,bhatia1997matrix}, the lower inequality in~\eqref{eq:eps-approx} immediately implies a Loewner comparison of the infinite matrix Neumann series $A_\infty = \sum_{k=0}^\infty A^k = (I - A)^{-1}$ and $B_\infty = \sum_{k=0}^\infty B^k = (I - B)^{-1}$:
+\[
+  A_\infty = (I - A)^{-1} \;\preceq\; \frac{1}{1 - \varepsilon}\,(I - B)^{-1} = \frac{1}{1 - \varepsilon}\,B_\infty.
+\]
+In practical iterative methods and random-walk approximations, however, one truncates the Neumann expansion at a finite step $t \in \N$, forming
+\[
+  A_t = \sum_{k=0}^{t} A^k
+  \qquad\text{and}\qquad
+  B_t = \sum_{k=0}^{t} B^k.
+\]
+How closely does $A_t$ stay bounded by a scalar multiple of $B_t$ in the Loewner order?
+
+In September 2017, \code{Daniel86} posed MathOverflow Question~281713~\cite{mo281713} (\emph{``Bounding the distance between two matrix power sequences''}), defining for each $t \in \N$ the minimal scaling constant
+\[
+  \gamma_t = \min\bigl\{c \in \R : 1 \le c \text{ and } A_t \preceq c\,B_t\bigr\}
+\]
+and asking how the intermediate sequence $\gamma_0, \gamma_1, \dots$ behaves relative to its limit $\gamma_\infty = \min\{c \ge 1 : A_\infty \preceq c\,B_\infty\}$. As \code{Daniel86} observed, $\gamma_0 = 1$, $\gamma_t \to \gamma_\infty \le (1-\varepsilon)^{-1}$, and in the scalar (or commuting) case the sequence $(\gamma_t)_{t \ge 0}$ is monotone non-decreasing, whereas numerical experiments on $4 \times 4$ Hermitian matrices revealed strict \emph{non-monotonicity}. The question remained formally unanswered on MathOverflow; in the comment thread, \code{RaphaelB4} sketched a multiplicative truncation heuristic of the form $A_t \preceq A_\infty \preceq (1 + O(\rho^t)) A_t$ giving exponential convergence of $\gamma_t$ to $\gamma_\infty$, while \code{user100927} noted an additive submultiplicative-norm estimate. Subsequently, the sharp non-asymptotic multiplicative comparison---together with explicit infimum attainment---was formalized in Lean~4 by \code{@marcusbuffett} as \code{OMA.S_mo_281713.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we present a complete, self-contained, and fully machine-checked proof of \code{OMA.S_mo_281713.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}, together with an exact structural analysis of hypothesis redundancy, sharpness, commuting monotonicity, and minimal-dimension non-monotonicity.
+
+\begin{theorem}[Main Theorem, \code{OMA.solution} / \code{main_proof}]
+\label{thm:main}
+Let $n \in \N$, let $A, B \in \Mat$ be positive semidefinite complex Hermitian matrices ($0 \preceq A$, $0 \preceq B$) with $\ell^2$ operator norms $\|A\|_2 < 1$ and $\|B\|_2 < 1$, and let $\varepsilon \in [0, 1)$ satisfy $(1 - \varepsilon)(I - B) \preceq I - A \preceq (1 + \varepsilon)(I - B)$. For every $t \in \N$, set
+\[
+  A_t = \sum_{k=0}^{t} A^k, \qquad
+  B_t = \sum_{k=0}^{t} B^k, \qquad
+  A_\infty = \sum_{k=0}^{\infty} A^k, \qquad
+  B_\infty = \sum_{k=0}^{\infty} B^k,
+\]
+and define the feasible scaling sets $\mathrm{scales}(X, Y) = \{c \in \R : 1 \le c \text{ and } X \preceq c\,Y\}$ and infima $g_t = \inf \mathrm{scales}(A_t, B_t)$, $g_\infty = \inf \mathrm{scales}(A_\infty, B_\infty)$. Then:
+\begin{enumerate}
+  \item \textbf{Finite-horizon attainment:} $g_t$ is the least element of $\mathrm{scales}(A_t, B_t)$ (in particular, $g_t \ge 1$ and $A_t \preceq g_t\,B_t$).
+  \item \textbf{Infinite-horizon attainment:} $g_\infty$ is the least element of $\mathrm{scales}(A_\infty, B_\infty)$ (in particular, $g_\infty \ge 1$ and $A_\infty \preceq g_\infty\,B_\infty$).
+  \item \textbf{Two-sided multiplicative estimate:}
+  \begin{equation}
+    \label{eq:main-twosided}
+    \bigl(1 - \|A\|_2^{t+1}\bigr)\,g_\infty \;\le\; g_t \;\le\; \frac{g_\infty}{1 - \|B\|_2^{t+1}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Hypothesis Redundancy, Non-Monotonicity, and Scope]
+\label{rem:scope}
+Three mathematical observations sharpen the meaning and exact boundaries of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item \textbf{Complete independence from $\varepsilon$:} A striking feature exposed by our Lean~4 formalization (\code{mo-281713.lean}, line~303: \texttt{\small intro n A B }$\varepsilon$\texttt{\small\ hA hB hAn hBn \_ \_ \_ \_ t}) is that the four $\varepsilon$-related hypotheses ($0 \le \varepsilon$, $\varepsilon < 1$, and both inequalities of~\eqref{eq:eps-approx}) are \emph{never invoked} in proving parts~(1)--(3). Thus~\eqref{eq:main-twosided} and infimum attainment hold unconditionally for \emph{every} pair of positive semidefinite contractions $0 \preceq A, B$ with $\|A\|_2, \|B\|_2 < 1$, regardless of how far apart $A$ and $B$ may be. As shown in Corollary~\ref{cor:eps-bound}, the $\varepsilon$-hypothesis enters only when one translates $g_\infty$ into an explicit $(1-\varepsilon)^{-1}$ upper bound.
+  \item \textbf{Commuting monotonicity vs.\ $2 \times 2$ non-commuting overshoot:} Whenever $AB = BA$, simultaneous diagonalization implies that $t \mapsto g_t$ is always monotone non-decreasing ($1 = g_0 \le g_1 \le \dots \le g_\infty$; Proposition~\ref{prop:commuting-mono}). Conversely, non-monotonicity is an inherently non-commuting Loewner phenomenon that occurs already in minimal dimension $n = 2$: Example~\ref{ex:pythagorean} gives an explicit rational-entry $2 \times 2$ real symmetric pair satisfying~\eqref{eq:eps-approx} with $\varepsilon \approx 0.7524 < 1$ for which $g_t$ climbs strictly above $g_\infty \approx 1.0996$ at $t = 5$, peaks at $g_8 \approx 1.1077$, and then descends asymptotically to $g_\infty$.
+  \item \textbf{Non-asymptotic exactness vs.\ uniform near-singular regimes:} Unlike the asymptotic $O(\rho^t)$ sketch in the MathOverflow comment thread~\cite{mo281713}, inequality~\eqref{eq:main-twosided} carries \emph{zero hidden constants} and is sharp at the boundary (Proposition~\ref{prop:sharpness}). At the same time, we note transparently that when $\|A\|_2, \|B\|_2 = 1 - O(n^{-c})$ approach $1$ and $t$ is moderate ($t \ll (1 - \|A\|_2)^{-1}$), the factors $1 - \|A\|_2^{t+1}$ and $(1 - \|B\|_2^{t+1})^{-1}$ widen; \code{Daniel86}'s broader open question asking whether~\eqref{eq:eps-approx} forces tighter dimension-independent bounds exploiting simultaneous growth of $A_t$ and $B_t$ lies beyond the scope of \code{OMA.S_mo_281713.main}.
+\end{enumerate}
+\end{remark}
+
+\section{Formal Statement and Spectral Preliminaries}
+\label{sec:prelim}
+
+\subsection{The Lean~4 Target Statement \texorpdfstring{\code{OMA.S_mo_281713.main}}{OMA.S\_mo\_281713.main}}
+
+The upstream specification file \code{lean/OMAStatements/S_mo_281713.lean} ($32$ lines, $1{,}220$ bytes, formalized by \code{@marcusbuffett}) works over the finite-dimensional matrix algebra \texttt{\small Mat n := Matrix (Fin n) (Fin n)}~$\C$, opening two scoped Mathlib instances:
+\begin{itemize}
+  \item \code{MatrixOrder}: equips $\Mat$ with the Loewner partial order, defined by $X \le Y \iff (Y - X).\code{PosSemidef}$ (\code{Matrix.le_iff}); in particular, $0 \le A \iff A.\code{PosSemidef}$ (\code{Matrix.nonneg_iff_posSemidef}), which automatically implies $A.\code{IsHermitian}$.
+  \item \code{Matrix.Norms.L2Operator}: equips $\Mat$ with the induced Euclidean operator $C^*$-norm $\|A\| = \sup_{\|v\|_2 = 1} \|Av\|_2$, making $\Mat$ a $C^*$-ring satisfying unitary invariance $\|U M U^*\| = \|M\|$.
+\end{itemize}
+On top of these instances, \code{S_mo_281713.lean} introduces four definitions:
+\begin{align*}
+  \code{partialSum}\;A\;t &\;:=\; \sum_{k \in \code{Finset.range}\;(t+1)} A^k,
+  & \code{totalSum}\;A &\;:=\; \sum\nolimits'_{k : \N} A^k, \\
+  \code{scales}\;A\;B &\;:=\; \{c : \R \mid 1 \le c \land A \le c \bullet B\},
+  & \code{gamma}\;A\;B &\;:=\; \mathrm{sInf}\;(\code{scales}\;A\;B),
+\end{align*}
+where $\sum'_{k : \N}$ (\code{tsum}) denotes Mathlib's unconditional topological sum in $\Mat$ and $\mathrm{sInf}$ denotes the conditionally complete infimum on $\R$. The formal theorem \code{OMA.S_mo_281713.main} asserts:
+\begin{align*}
+  &\forall (n : \N)\,(A\,B : \code{Mat}\;n)\,(\varepsilon : \R),\;
+   0 \le A \to 0 \le B \to \|A\| < 1 \to \|B\| < 1 \to 0 \le \varepsilon \to \varepsilon < 1 \to \\
+  &\quad (1 - \varepsilon)\bullet(1 - B) \le 1 - A \to 1 - A \le (1 + \varepsilon)\bullet(1 - B) \to \forall t : \N, \\
+  &\quad \text{let } g := \code{gamma}\;(\code{partialSum}\;A\;t)\;(\code{partialSum}\;B\;t);\;\;
+   \text{let } g_{\mathrm{Top}} := \code{gamma}\;(\code{totalSum}\;A)\;(\code{totalSum}\;B); \\
+  &\qquad \code{IsLeast}\;(\code{scales}\;(\code{partialSum}\;A\;t)\;(\code{partialSum}\;B\;t))\;g \\
+  &\qquad \land\; \code{IsLeast}\;(\code{scales}\;(\code{totalSum}\;A)\;(\code{totalSum}\;B))\;g_{\mathrm{Top}} \\
+  &\qquad \land\; (1 - \|A\|^{t+1})\cdot g_{\mathrm{Top}} \le g \;\land\; g \le g_{\mathrm{Top}} / (1 - \|B\|^{t+1}).
+\end{align*}
+To certify exact type compatibility, \code{lean/mo-281713.lean} closes with \code{OMA.solution} typed via \texttt{\small type\_of\% @OMA.S\_mo\_281713.main} and defined by \code{OMA.Mo281713Proof.main_proof}.
+
+\subsection{Unitary Conjugation and Eigenvalue--Norm Bounds}
+
+For a unitary matrix $U \in \mathrm{U}(n)$ (\texttt{\small Matrix.unitaryGroup (Fin n)}~$\C$), let
+\[
+  \Phi_U : \Mat \to \Mat, \qquad \Phi_U(M) = U M U^*
+\]
+denote the star-algebra automorphism \texttt{\small Unitary.conjStarAlgAut}~$\C$~\texttt{\small (Mat n) U}. If $A \in \Mat$ satisfies $0 \preceq A$, then $A$ is positive semidefinite and Hermitian; Mathlib's spectral theorem (\code{IsHermitian.spectral_theorem}) supplies a unitary matrix $U_A = \code{hherm.eigenvectorUnitary}$ and real eigenvalues $\lambda_i = \code{hherm.eigenvalues}\;i \ge 0$ ($i \in \mathrm{Fin}\;n$) such that
+\begin{equation}
+  \label{eq:spectral}
+  A = \Phi_{U_A}\!\bigl(\diag(\lambda_1, \dots, \lambda_n)\bigr).
+\end{equation}
+The first layer of \code{mo-281713.lean} establishes four reusable spectral-calculus lemmas for $\Phi_U$.
+
+\begin{lemma}[Eigenvalue Bound by $\ell^2$ Operator Norm, \code{eigenvalues_le_norm}]
+\label{lem:eig-norm}
+If $A \in \Mat$ satisfies $0 \preceq A$, then every eigenvalue $\lambda_i$ of $A$ satisfies $0 \le \lambda_i \le \|A\|_2$.
+\end{lemma}
+
+\begin{proof}
+Write $A = \Phi_{U_A}(D)$ where $D = \diag(\lambda_1, \dots, \lambda_n)$ with $\lambda_i \ge 0$ (\code{PosSemidef.eigenvalues_nonneg}). Using the $C^*$-ring unitary invariance laws $\|U M\| = \|M\|$ and $\|M U^*\| = \|M\|$ (\code{CStarRing.norm_coe_unitary_mul}, \code{CStarRing.norm_mul_coe_unitary}), we obtain
+\[
+  \|A\|_2 = \|U_A D U_A^*\|_2 = \|D\|_2 = \max_{1 \le j \le n} |\lambda_j|,
+\]
+where the last equality is \code{Matrix.l2_opNorm_diagonal}. Since $\lambda_i \ge 0$, we have $\lambda_i = |\lambda_i| \le \max_j |\lambda_j| = \|A\|_2$.
+\end{proof}
+
+\begin{lemma}[Order, Power, Scaling, and Hermiticity under $\Phi_U$]
+\label{lem:conj-tools}
+Let $U \in \mathrm{U}(n)$, $f, g : \mathrm{Fin}\;n \to \R$, $d : \mathrm{Fin}\;n \to \C$, $c \in \R$, and $k \in \N$. Then:
+\begin{enumerate}
+  \item \emph{(\code{conj_diagonal_le})} If $f(i) \le g(i)$ for all $i$, then $\Phi_U(\diag(f)) \preceq \Phi_U(\diag(g))$.
+  \item \emph{(\code{conj_diagonal_pow})} $\bigl(\Phi_U(\diag(d))\bigr)^k = \Phi_U(\diag(i \mapsto d(i)^k))$.
+  \item \emph{(\code{real_smul_conj_diagonal})} $c \cdot \Phi_U(\diag(f)) = \Phi_U(\diag(i \mapsto c\,f(i)))$.
+  \item \emph{(\code{isHermitian_conj_diagonal})} $\Phi_U(\diag(f))$ is Hermitian.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), linearity of $\Phi_U$ gives $\Phi_U(\diag(g)) - \Phi_U(\diag(f)) = \Phi_U(\diag(g - f))$. Since $g(i) - f(i) \ge 0$ for every $i$, the diagonal matrix $\diag(g - f)$ is positive semidefinite (\code{Matrix.posSemidef_diagonal_iff}). Because $U$ is invertible (\code{Unitary.isUnit_coe}), star-congruence preserves positive semidefiniteness (\code{IsUnit.posSemidef_star_right_conjugate_iff}), whence $\Phi_U(\diag(f)) \preceq \Phi_U(\diag(g))$.
+
+Item~(2) follows immediately from $\Phi_U$ being a ring homomorphism (\code{map_pow}) and \code{Matrix.diagonal_pow}. Item~(3) embeds $c \in \R$ into $\C$ via \code{Complex.coe_smul} and applies $\C$-linearity of $\Phi_U$ (\code{map_smul}). Item~(4) notes that $\diag(f)$ is self-adjoint because each $f(i) \in \R$ satisfies $\overline{f(i)} = f(i)$, and star-algebra homomorphisms preserve self-adjointness (\code{IsSelfAdjoint.map}).
+\end{proof}
+
+\section{Spectral Diagonalization and the Four-Part Loewner Envelope}
+\label{sec:spectral}
+
+Equipped with Lemmas~\ref{lem:eig-norm} and~\ref{lem:conj-tools}, we simultaneously diagonalize both the truncated Neumann sums $A_t$ and the infinite Neumann sum $A_\infty$, reducing matrix Loewner comparisons to elementary scalar geometric-series inequalities.
+
+\begin{proposition}[Spectral Representation of Truncated Sums, \code{partialSum_spectral}]
+\label{prop:partial-spectral}
+Let $A \in \Mat$ satisfy $0 \preceq A$ with spectral decomposition $A = \Phi_{U_A}(\diag(\lambda_1, \dots, \lambda_n))$. For every $t \in \N$,
+\begin{equation}
+  \label{eq:partial-spectral}
+  A_t = \sum_{k=0}^{t} A^k = \Phi_{U_A}\!\left(\diag\!\left(\sum_{k=0}^{t} \lambda_i^k\right)_{i=1}^{n}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:conj-tools}(2), $A^k = \Phi_{U_A}(\diag(\lambda_i^k))$ for every $k \in \N$. Pull the finite sum inside the additive homomorphism $\Phi_{U_A}$ (\code{map_sum}) and evaluate entrywise: off-diagonal entries vanish, and each diagonal entry equals $\sum_{k=0}^t \lambda_i^k$.
+\end{proof}
+
+\begin{theorem}[Spectral Convergence of the Infinite Neumann Series, \code{totalSum_spectral}]
+\label{thm:total-spectral}
+Let $A \in \Mat$ satisfy $0 \preceq A$ and $\|A\|_2 < 1$, with spectral decomposition $A = \Phi_{U_A}(\diag(\lambda_1, \dots, \lambda_n))$. Then the unconditional series $A_\infty = \sum'_{k : \N} A^k$ converges in $\Mat$ to
+\begin{equation}
+  \label{eq:total-spectral}
+  A_\infty = \Phi_{U_A}\!\left(\diag\!\left(\frac{1}{1 - \lambda_i}\right)_{i=1}^{n}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $D_k = \diag(\lambda_1^k, \dots, \lambda_n^k)$ and $D_\infty = \diag\bigl((1 - \lambda_1)^{-1}, \dots, (1 - \lambda_n)^{-1}\bigr)$. By Lemma~\ref{lem:eig-norm}, $0 \le \lambda_i \le \|A\|_2 < 1$ for every $i$, so $1 - \lambda_i > 0$. We first establish $\mathrm{HasSum}(k \mapsto D_k, D_\infty)$ using Mathlib's criterion \code{hasSum_iff_tendsto_nat_of_summable_norm}:
+\begin{enumerate}
+  \item \emph{Absolute summability:} For every $k \in \N$,
+  \[
+    \|D_k\|_2 = \max_{1 \le i \le n} |\lambda_i^k| = \max_{1 \le i \le n} \lambda_i^k \le \|A\|_2^k,
+  \]
+  and $\sum_{k=0}^\infty \|A\|_2^k < \infty$ since $0 \le \|A\|_2 < 1$. By comparison (\code{Summable.of_nonneg_of_le}), $(k \mapsto \|D_k\|_2)$ is summable.
+  \item \emph{Explicit partial-sum error bound:} For every $N \in \N$ and every $i$, the geometric sum identity gives
+  \[
+    \left(\sum_{k=0}^{N-1} \lambda_i^k\right) - \frac{1}{1 - \lambda_i}
+    = \frac{1 - \lambda_i^N}{1 - \lambda_i} - \frac{1}{1 - \lambda_i}
+    = -\,\frac{\lambda_i^N}{1 - \lambda_i}.
+  \]
+  Hence $\bigl(\sum_{k=0}^{N-1} D_k\bigr) - D_\infty = \diag\bigl(-\lambda_i^N / (1 - \lambda_i)\bigr)$. Taking the $\ell^2$ operator norm and using $0 \le \lambda_i \le \|A\|_2 < 1$ (so $\lambda_i^N \le \|A\|_2^N$ and $1 - \lambda_i \ge 1 - \|A\|_2 > 0$) yields
+  \[
+    \left\|\left(\sum_{k=0}^{N-1} D_k\right) - D_\infty\right\|_2
+    = \max_{1 \le i \le n} \frac{\lambda_i^N}{1 - \lambda_i}
+    \;\le\; \frac{\|A\|_2^N}{1 - \|A\|_2} \;\xrightarrow{N \to \infty}\; 0.
+  \]
+  By the squeeze theorem (\code{squeeze_zero}), $\sum_{k=0}^{N-1} D_k \to D_\infty$ in $\Mat$.
+\end{enumerate}
+Finally, the map $\Phi_{U_A}(M) = U_A M U_A^*$ is continuous on $\Mat$ (\code{fun_prop}) and additive, so \code{HasSum.map} transports $\mathrm{HasSum}(k \mapsto D_k, D_\infty)$ to $\mathrm{HasSum}(k \mapsto \Phi_{U_A}(D_k), \Phi_{U_A}(D_\infty))$. Since $\Phi_{U_A}(D_k) = A^k$ by Lemma~\ref{lem:conj-tools}(2), taking \code{tsum_eq} gives $A_\infty = \Phi_{U_A}(D_\infty)$.
+\end{proof}
+
+We now assemble the core spectral Loewner envelope linking $I$, $A_t$, and $A_\infty$.
+
+\begin{theorem}[Four-Part Spectral Loewner Envelope, \code{partialSum_bounds}]
+\label{thm:partial-bounds}
+Let $A \in \Mat$ satisfy $0 \preceq A$ and $\|A\|_2 < 1$. Then for every $t \in \N$, the following four Loewner inequalities hold simultaneously:
+\begin{align}
+  I &\;\preceq\; A_t, \label{eq:pb1}\\
+  A_t &\;\preceq\; A_\infty, \label{eq:pb2}\\
+  \bigl(1 - \|A\|_2^{t+1}\bigr)\,A_\infty &\;\preceq\; A_t, \label{eq:pb3}\\
+  A_\infty &\;\preceq\; \frac{1}{1 - \|A\|_2}\,I. \label{eq:pb4}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Write $I = \Phi_{U_A}(\diag(1))$, $A_t = \Phi_{U_A}(\diag(\sum_{k=0}^t \lambda_i^k))$ (Proposition~\ref{prop:partial-spectral}), and $A_\infty = \Phi_{U_A}(\diag((1-\lambda_i)^{-1}))$ (Theorem~\ref{thm:total-spectral}). For every $i \in \mathrm{Fin}\;n$, Lemma~\ref{lem:eig-norm} gives $0 \le \lambda_i \le \|A\|_2 < 1$, and the exact geometric sum identity reads
+\begin{equation}
+  \label{eq:geom-id}
+  \sum_{k=0}^{t} \lambda_i^k = \frac{1 - \lambda_i^{t+1}}{1 - \lambda_i} = \bigl(1 - \lambda_i^{t+1}\bigr)\,(1 - \lambda_i)^{-1}.
+\end{equation}
+By Lemma~\ref{lem:conj-tools}(1) and~(3), it suffices to verify each inequality entrywise on the spectrum:
+\begin{itemize}
+  \item \emph{Proof of~\eqref{eq:pb1}:} Since $\lambda_i^k \ge 0$ for all $k$ and $0 \in \{0, \dots, t\}$, we have $1 = \lambda_i^0 \le \sum_{k=0}^t \lambda_i^k$.
+  \item \emph{Proof of~\eqref{eq:pb2}:} Since $\lambda_i^{t+1} \ge 0$ and $(1 - \lambda_i)^{-1} > 0$,~\eqref{eq:geom-id} gives $\sum_{k=0}^t \lambda_i^k = (1 - \lambda_i^{t+1})(1 - \lambda_i)^{-1} \le (1 - \lambda_i)^{-1}$.
+  \item \emph{Proof of~\eqref{eq:pb3}:} Since $0 \le \lambda_i \le \|A\|_2$, monotonicity of $x \mapsto x^{t+1}$ on $[0, \infty)$ gives $\lambda_i^{t+1} \le \|A\|_2^{t+1}$, hence $1 - \|A\|_2^{t+1} \le 1 - \lambda_i^{t+1}$. Multiplying by $(1 - \lambda_i)^{-1} > 0$ yields
+  \[
+    \bigl(1 - \|A\|_2^{t+1}\bigr)\,(1 - \lambda_i)^{-1} \;\le\; \bigl(1 - \lambda_i^{t+1}\bigr)\,(1 - \lambda_i)^{-1} = \sum_{k=0}^{t} \lambda_i^k.
+  \]
+  Applying Lemma~\ref{lem:conj-tools}(3) and~(1) gives $(1 - \|A\|_2^{t+1}) A_\infty \preceq A_t$.
+  \item \emph{Proof of~\eqref{eq:pb4}:} From $0 < 1 - \|A\|_2 \le 1 - \lambda_i$, antitonicity of inversion on $(0, \infty)$ gives $(1 - \lambda_i)^{-1} \le (1 - \|A\|_2)^{-1} \cdot 1$, yielding $A_\infty \preceq (1 - \|A\|_2)^{-1} I$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Closedness of Scaling Cones, Main Proof, and Sharpness}
+\label{sec:mainproof}
+
+\subsection{Topological Closedness of \texorpdfstring{$\mathrm{scales}(X, Y)$}{scales(X, Y)}}
+
+To prove that the infima $g_t = \mathrm{sInf}(\mathrm{scales}(A_t, B_t))$ and $g_\infty = \mathrm{sInf}(\mathrm{scales}(A_\infty, B_\infty))$ are actually \emph{attained} (\code{IsLeast}), we show that $\mathrm{scales}(X, Y)$ is a closed subset of $\R$ whenever $X$ and $Y$ are Hermitian.
+
+\begin{lemma}[Reality of Hermitian Quadratic Forms, \code{quad_im_zero_of_isHermitian}]
+\label{lem:quad-real}
+If $M \in \Mat$ is Hermitian, then $\ImPart(v^* M v) = 0$ for every $v \in \C^n$.
+\end{lemma}
+
+\begin{proof}
+Expanding $v^* M v = \sum_{i,j} \overline{v_i} M_{ij} v_j$, taking the complex conjugate, swapping summation indices $(i, j) \leftrightarrow (j, i)$, and using $\overline{M_{ji}} = M_{ij}$ gives $\overline{v^* M v} = v^* M v$. Comparing imaginary parts yields $-\ImPart(v^* M v) = \ImPart(v^* M v)$, so $\ImPart(v^* M v) = 0$.
+\end{proof}
+
+\begin{proposition}[Closedness of Feasible Scaling Sets, \code{isClosed_scales}]
+\label{prop:closed-scales}
+If $X, Y \in \Mat$ are Hermitian, then $\mathrm{scales}(X, Y) = \{c \in \R : 1 \le c \text{ and } X \preceq c\,Y\}$ is a closed subset of $\R$.
+\end{proposition}
+
+\begin{proof}
+We establish the exact set identity
+\begin{equation}
+  \label{eq:scales-inter}
+  \mathrm{scales}(X, Y) \;=\; [1, \infty) \;\cap\; \bigcap_{v \in \C^n} \bigl\{c \in \R : \RePart(v^* X v) \le c\,\RePart(v^* Y v)\bigr\}.
+\end{equation}
+For any $c \in \R$ and $v \in \C^n$, linearity of matrix-vector multiplication and the real scalar embedding give
+\[
+  \RePart\bigl(v^* (c Y - X) v\bigr) = c\,\RePart(v^* Y v) - \RePart(v^* X v).
+\]
+If $c \in \mathrm{scales}(X, Y)$, then $c \ge 1$ and $c Y - X \succeq 0$, so $v^*(c Y - X)v \ge 0$ in $\C$ (hence its real part is nonnegative) for every $v \in \C^n$, giving $\RePart(v^* X v) \le c\,\RePart(v^* Y v)$. Conversely, if $c \ge 1$ and $\RePart(v^* X v) \le c\,\RePart(v^* Y v)$ for all $v \in \C^n$, then $M = c Y - X$ is Hermitian (since $X, Y$ are Hermitian and $c \in \R$), so Lemma~\ref{lem:quad-real} ensures $\ImPart(v^* M v) = 0$ while $\RePart(v^* M v) \ge 0$; thus $0 \le v^* M v$ in $\C$ for all $v \in \C^n$, which by \code{Matrix.posSemidef_iff_dotProduct_mulVec} certifies $M \succeq 0$, i.e., $X \preceq c Y$.
+
+Finally, in~\eqref{eq:scales-inter}, $[1, \infty)$ is closed in $\R$, and for each fixed $v \in \C^n$ the affine map $c \mapsto c\,\RePart(v^* Y v)$ is continuous, so each half-line $\{c \in \R : \RePart(v^* X v) \le c\,\RePart(v^* Y v)\}$ is closed (\code{isClosed_le}). An arbitrary intersection of closed sets is closed (\code{isClosed_iInter}), proving that $\mathrm{scales}(X, Y)$ is closed in $\R$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+
+We also record the elementary scalar monotonicity lemma \code{smul_le_smul_of_nonneg_left_mat}: if $c \ge 0$ and $X \preceq Y$, then $c X \preceq c Y$ (since $c Y - c X = c(Y - X)$ is a nonnegative scalar multiple of a positive semidefinite matrix).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{main_proof} / \code{OMA.solution})]
+Assume $0 \preceq A, B$ with $\|A\|_2 < 1$ and $\|B\|_2 < 1$, and fix $t \in \N$. (Notice that $\varepsilon$ and~\eqref{eq:eps-approx} are not used anywhere in the argument.)
+
+\paragraph{Step 1: Hermiticity and Attainment (\code{IsLeast}).}
+By Propositions~\ref{prop:partial-spectral} and~\ref{thm:total-spectral} together with Lemma~\ref{lem:conj-tools}(4), all four matrices $A_t, B_t, A_\infty, B_\infty$ are Hermitian. Hence by Proposition~\ref{prop:closed-scales}, both $\mathrm{scales}(A_t, B_t)$ and $\mathrm{scales}(A_\infty, B_\infty)$ are closed subsets of $\R$.
+
+Both sets are bounded below by $1$ directly from their definition ($1 \le c$). To show nonemptiness, let $c_0 = (1 - \|A\|_2)^{-1}$. Since $0 \le \|A\|_2 < 1$, we have $c_0 \ge 1 > 0$. Applying Theorem~\ref{thm:partial-bounds} to both $A$ and $B$ yields the Loewner chains
+\begin{align*}
+  A_t &\;\preceq\; A_\infty \;\preceq\; c_0\,I \;\preceq\; c_0\,B_t, \\
+  A_\infty &\;\preceq\; c_0\,I \;\preceq\; c_0\,B_t \;\preceq\; c_0\,B_\infty,
+\end{align*}
+showing that $c_0 \in \mathrm{scales}(A_t, B_t)$ and $c_0 \in \mathrm{scales}(A_\infty, B_\infty)$. Because every nonempty closed subset of $\R$ bounded below contains its infimum (\code{IsClosed.csInf_mem}), we conclude that
+\[
+  \mathrm{IsLeast}\bigl(\mathrm{scales}(A_t, B_t),\, g_t\bigr)
+  \qquad\text{and}\qquad
+  \mathrm{IsLeast}\bigl(\mathrm{scales}(A_\infty, B_\infty),\, g_\infty\bigr).
+\]
+In particular, $g_t \ge 1$, $A_t \preceq g_t B_t$, $g_\infty \ge 1$, and $A_\infty \preceq g_\infty B_\infty$.
+
+\paragraph{Step 2: Proof of the Lower Multiplicative Bound $(1 - \|A\|_2^{t+1})\,g_\infty \le g_t$.}
+Since $0 \le \|A\|_2 < 1$ and $t + 1 \ge 1$, we have $0 \le \|A\|_2^{t+1} < 1$, so $\alpha_t := 1 - \|A\|_2^{t+1} \in (0, 1]$. We show that $g_t / \alpha_t \in \mathrm{scales}(A_\infty, B_\infty)$:
+\begin{itemize}
+  \item First, $g_t \ge 1 \ge \alpha_t > 0$, hence $g_t / \alpha_t \ge 1$.
+  \item Second, combining~\eqref{eq:pb3} for $A$, feasibility $A_t \preceq g_t B_t$, and~\eqref{eq:pb2} for $B$ (scaled by $g_t \ge 1 > 0$) gives
+  \[
+    \alpha_t\,A_\infty \;\preceq\; A_t \;\preceq\; g_t\,B_t \;\preceq\; g_t\,B_\infty.
+  \]
+  Multiplying both sides by $\alpha_t^{-1} > 0$ yields $A_\infty \preceq (g_t / \alpha_t)\,B_\infty$.
+\end{itemize}
+Since $g_\infty$ is the least element of $\mathrm{scales}(A_\infty, B_\infty)$, we obtain $g_\infty \le g_t / \alpha_t$. Multiplying by $\alpha_t > 0$ gives $(1 - \|A\|_2^{t+1})\,g_\infty \le g_t$.
+
+\paragraph{Step 3: Proof of the Upper Multiplicative Bound $g_t \le g_\infty / (1 - \|B\|_2^{t+1})$.}
+Symmetrically, $\beta_t := 1 - \|B\|_2^{t+1} \in (0, 1]$. We show that $g_\infty / \beta_t \in \mathrm{scales}(A_t, B_t)$:
+\begin{itemize}
+  \item First, $g_\infty \ge 1 \ge \beta_t > 0$, hence $g_\infty / \beta_t \ge 1$.
+  \item Second, multiplying~\eqref{eq:pb3} for $B$ (namely $\beta_t B_\infty \preceq B_t$) by $\beta_t^{-1} > 0$ gives $B_\infty \preceq \beta_t^{-1} B_t$. Combining~\eqref{eq:pb2} for $A$, feasibility $A_\infty \preceq g_\infty B_\infty$, and $g_\infty \ge 1 > 0$ yields
+  \[
+    A_t \;\preceq\; A_\infty \;\preceq\; g_\infty\,B_\infty \;\preceq\; g_\infty\bigl(\beta_t^{-1} B_t\bigr) = \frac{g_\infty}{\beta_t}\,B_t.
+  \]
+\end{itemize}
+Since $g_t$ is the least element of $\mathrm{scales}(A_t, B_t)$, we conclude that $g_t \le g_\infty / \beta_t = g_\infty / (1 - \|B\|_2^{t+1})$.
+\end{proof}
+
+\subsection{Sharpness, Commuting Monotonicity, and Connection to $\varepsilon$-Approximation}
+
+To complement the Lean~4 proof, we establish three structural propositions clarifying exact tightness, the role of commutativity, and the link to~\eqref{eq:eps-approx}.
+
+\begin{proposition}[Boundary Sharpness of~\eqref{eq:main-twosided}]
+\label{prop:sharpness}
+The two-sided multiplicative factors in~\eqref{eq:main-twosided} exhibit exact lower-boundary saturation and necessary upper-factor inflation:
+\begin{enumerate}
+  \item \textbf{Exact lower-bound saturation:} For any nonzero $0 \preceq A$ with $\|A\|_2 < 1$ and $B = 0$, we have $B_t = B_\infty = I$, $g_\infty = (1 - \|A\|_2)^{-1}$, and
+  \[
+    g_t = \frac{1 - \|A\|_2^{t+1}}{1 - \|A\|_2} = \bigl(1 - \|A\|_2^{t+1}\bigr)\,g_\infty
+    \qquad (\forall t \in \N),
+  \]
+  achieving \emph{exact equality} on the left-hand side of~\eqref{eq:main-twosided} for every $t \in \N$. In particular, no larger universal lower factor depending solely on $(\|A\|_2, \|B\|_2, t)$ can hold.
+  \item \textbf{Necessity of an upper factor strictly exceeding $1$:} Whenever $A$ and $B$ commute, $g_t \le g_\infty$ holds for all $t \in \N$ (Proposition~\ref{prop:commuting-mono}). By contrast, in the non-commuting setting, Example~\ref{ex:pythagorean} demonstrates $g_t > g_\infty$ already for $n = 2$ (with $g_8 / g_\infty \approx 1.0074 > 1$); hence any universal upper bound of the form $g_t \le C(\|A\|_2, \|B\|_2, t)\,g_\infty$ must satisfy $C > 1$ at finite horizons.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), when $B = 0$ we have $B_t = B_\infty = I$. For any $c \ge 1$, the Loewner inequality $A_t \preceq c I$ is equivalent by Proposition~\ref{prop:partial-spectral} to $\sum_{k=0}^t \lambda_i^k \le c$ for every eigenvalue $\lambda_i$ of $A$. Since $x \mapsto \sum_{k=0}^t x^k$ is increasing on $[0, 1)$ and $\max_i \lambda_i = \|A\|_2$ (Lemma~\ref{lem:eig-norm}), the least feasible constant is $g_t = (1 - \|A\|_2^{t+1})/(1 - \|A\|_2) \ge 1$. Similarly, $g_\infty = (1 - \|A\|_2)^{-1}$, yielding $g_t = (1 - \|A\|_2^{t+1})\,g_\infty$ identically for all $t \in \N$. Item~(2) follows directly from Proposition~\ref{prop:commuting-mono} and the explicit computation in Example~\ref{ex:pythagorean}.
+\end{proof}
+
+\begin{proposition}[Commuting Monotonicity]
+\label{prop:commuting-mono}
+If $0 \preceq A, B$ satisfy $\|A\|_2, \|B\|_2 < 1$ and $AB = BA$, then $1 = g_0 \le g_1 \le g_2 \le \dots \le g_\infty$, and $\lim_{t \to \infty} g_t = g_\infty$.
+\end{proposition}
+
+\begin{proof}
+Since $A$ and $B$ are commuting Hermitian matrices, they are simultaneously unitarily diagonalizable: $A = U \diag(a_1, \dots, a_n) U^*$ and $B = U \diag(b_1, \dots, b_n) U^*$ with $a_i, b_i \in [0, 1)$. Consequently,
+\[
+  g_t = \max\!\left(1,\; \max_{1 \le i \le n} r_i(t)\right),
+  \qquad r_i(t) := \frac{\sum_{k=0}^{t} a_i^k}{\sum_{k=0}^{t} b_i^k}.
+\]
+Fix an index $i$. If $a_i \le b_i$, then $a_i^k \le b_i^k$ for all $k$, so $r_i(t) \le 1$ for every $t \in \N$ and coordinate $i$ never exceeds $1$. If instead $a_i > b_i \ge 0$, then for every $t \in \N$,
+\[
+  \left(\sum_{k=0}^{t} b_i^k\right) a_i^{t+1} - \left(\sum_{k=0}^{t} a_i^k\right) b_i^{t+1}
+  = \sum_{k=0}^{t} a_i^k b_i^k \bigl(a_i^{t+1-k} - b_i^{t+1-k}\bigr) > 0,
+\]
+which rearranges directly to
+\[
+  r_i(t + 1) = \frac{\sum_{k=0}^{t} a_i^k + a_i^{t+1}}{\sum_{k=0}^{t} b_i^k + b_i^{t+1}} \;>\; \frac{\sum_{k=0}^{t} a_i^k}{\sum_{k=0}^{t} b_i^k} = r_i(t).
+\]
+Thus every branch $t \mapsto \max(1, r_i(t))$ is monotone non-decreasing, so their pointwise maximum $g_t$ is monotone non-decreasing and bounded above by $\lim_{t \to \infty} g_t = \max(1, \max_i (1-b_i)/(1-a_i)) = g_\infty$.
+\end{proof}
+
+\begin{example}[Minimal-Dimension $2 \times 2$ Rational Non-Monotone Overshoot]
+\label{ex:pythagorean}
+Let $U = \frac{1}{41}\begin{pmatrix}40 & 9 \\ -9 & 40\end{pmatrix} \in \mathrm{SO}(2)$ be the exact Pythagorean $9$--$40$--$41$ orthogonal rotation, and define the real symmetric PSD contractions
+\[
+  A = U \diag\!\left(\frac{3}{20},\, \frac{7}{10}\right) U^{\mathsf{T}}
+    = \begin{pmatrix} \frac{2967}{16810} & \frac{198}{1681} \\[3pt] \frac{198}{1681} & \frac{22643}{33620} \end{pmatrix},
+  \qquad
+  B = \diag\!\left(\frac{1}{5},\, \frac{4}{5}\right).
+\]
+Here $\|A\|_2 = 0.70$, $\|B\|_2 = 0.80$, $\|AB - BA\|_F \approx 0.1003$, and $(I - A)$ satisfies~\eqref{eq:eps-approx} with minimal $\varepsilon \approx 0.7524 < 1$. Yet exact generalized eigenvalue evaluation (via $g_t = \max(1, \lambda_{\max}(B_t^{-1/2} A_t B_t^{-1/2}))$) yields $g_\infty \approx 1.099566$, while the finite-horizon sequence starts at $g_0 = 1$, rises strictly \emph{above} $g_\infty$ at $t = 5$ ($g_5 \approx 1.103351$), peaks at $t = 8$ ($g_8 \approx 1.107727$, an overshoot of $+0.008161$), and subsequently decreases monotonically toward $g_\infty$ ($g_{10} \approx 1.106607$, $g_{16} \approx 1.102285$, $g_{20} \approx 1.100808$). This refines \code{Daniel86}'s $4 \times 4$ non-monotonicity observation~\cite{mo281713} down to the minimal non-commuting dimension $n = 2$, while remaining strictly enclosed inside the envelope~\eqref{eq:main-twosided} at every $t$ (Figure~\ref{fig:envelope}).
+\end{example}
+
+\begin{corollary}[Explicit $\varepsilon$-Bound via L{\"o}wner--Heinz Antitonicity]
+\label{cor:eps-bound}
+Under the hypotheses of Theorem~\ref{thm:main}, including $(1 - \varepsilon)(I - B) \preceq I - A$ with $\varepsilon \in [0, 1)$, we have $g_\infty \le (1 - \varepsilon)^{-1}$ and therefore
+\[
+  g_t \;\le\; \frac{1}{(1 - \varepsilon)\bigl(1 - \|B\|_2^{t+1}\bigr)}
+  \qquad (\forall t \in \N).
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\|A\|_2, \|B\|_2 < 1$, both $I - A$ and $I - B$ are strictly positive definite, with inverses $(I - A)^{-1} = A_\infty$ and $(I - B)^{-1} = B_\infty$ by Theorem~\ref{thm:total-spectral}. By operator antitonicity of inversion on positive definite matrices~\cite{loewner1934uber,bhatia1997matrix}, $(1 - \varepsilon)(I - B) \preceq I - A$ implies $A_\infty \preceq (1 - \varepsilon)^{-1} B_\infty$. Because $(1 - \varepsilon)^{-1} \ge 1$, this places $(1 - \varepsilon)^{-1} \in \mathrm{scales}(A_\infty, B_\infty)$, so $g_\infty \le (1 - \varepsilon)^{-1}$. Substituting into~\eqref{eq:main-twosided} gives the stated bound.
+\end{proof}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Architecture and Hygiene}
+
+The entire machine-checked proof resides in a single self-contained Lean~4 file (\code{lean/mo-281713.lean}, $390$ lines, $21{,}156$ bytes) paired with the verbatim upstream specification (\code{lean/OMAStatements/S_mo_281713.lean}, $32$ lines, $1{,}220$ bytes), with cryptographic SHA-256 digests:
+\begin{align*}
+  \text{Proof SHA-256:} &\quad \texttt{\small d427db0c54090a7ed6ac12d2d3b61003b3c12354c2a2c8d6b2945a7fc3a5c0a1},\\
+  \text{Statement SHA-256:} &\quad \texttt{\small bd6de7acb87842171703dc19b861a78a5bfbeaf6149a4d9c014840b7c9863005}.
+\end{align*}
+Verified under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean} (commit \code{0df444a3}), the proof file contains $13$ theorems and lemmas ($11$ private lemmas plus \code{main_proof} and \code{OMA.solution}), $0$ auxiliary definitions or typeclass instances (reusing Mathlib's \code{MatrixOrder} and \code{L2Operator} instances directly), and obeys strict kernel hygiene: zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{implemented_by}, or \code{partial}.
+
+Figure~\ref{fig:dag} maps the three modular pillars of \code{lean/mo-281713.lean}, and Table~\ref{tab:traceability} provides line-level traceability between every result in this manuscript and its Lean~4 declaration.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\scriptsize,minimum height=9mm,inner xsep=5pt,inner ysep=3.5pt},
+  p1/.style={box,fill=blue!8,draw=blue!60!black,minimum width=4.6cm},
+  p2/.style={box,fill=teal!8,draw=teal!60!black,minimum width=4.6cm},
+  p3/.style={box,fill=orange!10,draw=orange!70!black,minimum width=4.6cm},
+  goal/.style={box,fill=purple!9,draw=purple!70!black,font=\scriptsize\bfseries,minimum width=8.4cm,minimum height=9.5mm},
+  arr/.style={->,thick,black!70}
+]
+  % Top row: 3 wide non-overlapping pillars
+  \node[p1] (eig) at (-6.0, 3.35) {\tcode{eigenvalues_le_norm}\\ \tcode{conj_diagonal_pow}\\ ($0 \le \lambda_i \le \|A\|_2$)};
+  \node[p2] (ord) at (0.0, 3.35) {\tcode{conj_diagonal_le}\\ \tcode{real_smul_conj_diagonal}\\ \tcode{isHermitian_conj_diagonal}};
+  \node[p3] (quad) at (6.0, 3.35) {\tcode{quad_im_zero_of_isHermitian}\\ $\ImPart(v^* M v) = 0$\\ (Hermitian quadratic form)};
+
+  % Middle row
+  \node[p1] (spec) at (-6.0, 1.55) {\tcode{partialSum_spectral}\\ \tcode{totalSum_spectral}\\ ($\|A\|_2^N / (1-\|A\|_2) \to 0$)};
+  \node[p2] (env) at (0.0, 1.55) {\tcode{partialSum_bounds}\\ $I \preceq A_t \preceq A_\infty \preceq (1-\|A\|_2)^{-1} I$\\ $(1-\|A\|_2^{t+1}) A_\infty \preceq A_t$};
+  \node[p3] (closed) at (6.0, 1.55) {\tcode{isClosed_scales}\\ \tcode{smul_le_smul_of_nonneg_left_mat}\\ (Closed half-line intersection)};
+
+  % Bottom convergence
+  \node[goal] (main) at (0.0, -0.45) {\tcode{main_proof} $\longrightarrow$ \tcode{OMA.solution} : \tcode{OMA.S_mo_281713.main}\\ \code{IsLeast} via \tcode{IsClosed.csInf_mem} $+$ $(1-\|A\|_2^{t+1})g_\infty \le g_t \le g_\infty/(1-\|B\|_2^{t+1})$};
+
+  \draw[arr] (eig) -- (spec);
+  \draw[arr] (spec.east) -- (env.west);
+  \draw[arr] (ord) -- (env);
+  \draw[arr] (quad) -- (closed);
+  \draw[arr] (spec.south) |- ([yshift=1.5mm]main.west);
+  \draw[arr] (env.south) -- (main.north);
+  \draw[arr] (closed.south) |- ([yshift=1.5mm]main.east);
+\end{tikzpicture}%
+}
+\caption{Modular dependency graph of the $390$-line Lean~4 formalization \code{lean/mo-281713.lean}. Three clean layers---spectral diagonalization of finite/infinite Neumann sums, the four-part Loewner envelope, and closed-cone infimum attainment---converge directly into \code{main_proof} and \code{OMA.solution}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript objects and results to exact Lean~4 declarations in \code{lean/OMAStatements/S_mo_281713.lean} and \code{lean/mo-281713.lean}.}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result / Object & Lean~4 Declaration & File : Line & Proof / Encoding Method \\
+\midrule
+Matrix algebra $\Mat$ & \tcode{Mat} & \tcode{S_mo_281713}:9 & \texttt{\scriptsize Matrix (Fin n) (Fin n)}~$\C$ \\
+Neumann sums $A_t, A_\infty$ & \tcode{partialSum}, \tcode{totalSum} & \tcode{S_mo_281713}:11, 14 & \tcode{Finset.range} sum / \tcode{tsum} \\
+Scaling set \& $\gamma(A,B)$ & \tcode{scales}, \tcode{gamma} & \tcode{S_mo_281713}:17, 19 & $\{c \mid 1 \le c \land A \le c \bullet B\}$ / \tcode{sInf} \\
+Target statement & \tcode{OMA.S_mo_281713.main} & \tcode{S_mo_281713}:22 & Universal theorem statement \\
+\midrule
+Lem.~\ref{lem:eig-norm} ($\lambda_i \le \|A\|_2$) & \tcode{eigenvalues_le_norm} & \tcode{mo-281713}:11 & $C^*$-norm unitary invariance \\
+Lem.~\ref{lem:conj-tools}(1) (Order) & \tcode{conj_diagonal_le} & \tcode{mo-281713}:27 & Star-congruence of PSD diag. \\
+Lem.~\ref{lem:conj-tools}(2) (Powers) & \tcode{conj_diagonal_pow} & \tcode{mo-281713}:47 & \tcode{map_pow} + \tcode{diagonal_pow} \\
+Prop.~\ref{prop:partial-spectral} ($A_t$ spectral) & \tcode{partialSum_spectral} & \tcode{mo-281713}:54 & \tcode{map_sum} on spectral powers \\
+Thm.~\ref{thm:total-spectral} ($A_\infty$ spectral) & \tcode{totalSum_spectral} & \tcode{mo-281713}:74 & Tail bound + \tcode{HasSum.map} \\
+Lem.~\ref{lem:conj-tools}(3) ($\R$-scaling) & \tcode{real_smul_conj_diagonal} & \tcode{mo-281713}:149 & \tcode{Complex.coe_smul} + \tcode{map_smul} \\
+Thm.~\ref{thm:partial-bounds} (4 bounds) & \tcode{partialSum_bounds} & \tcode{mo-281713}:163 & Geometric identity~\eqref{eq:geom-id} \\
+Lem.~\ref{lem:conj-tools}(4) (Hermitian) & \tcode{isHermitian_conj_diagonal} & \tcode{mo-281713}:223 & \tcode{IsSelfAdjoint.map} \\
+Lem.~\ref{lem:quad-real} ($\ImPart = 0$) & \tcode{quad_im_zero_of_isHermitian} & \tcode{mo-281713}:233 & Conjugate sum transposition \\
+Prop.~\ref{prop:closed-scales} (Closed) & \tcode{isClosed_scales} & \tcode{mo-281713}:249 & Intersection of closed half-lines \\
+$\R_{\ge 0}$-scaling monotonicity & \tcode{smul_le_smul_of_nonneg_left_mat} & \tcode{mo-281713}:288 & \tcode{PosSemidef.smul} \\
+Thm.~\ref{thm:main} (Main proof) & \tcode{main_proof}, \tcode{OMA.solution} & \tcode{mo-281713}:293, 389 & \tcode{csInf_mem} + Loewner chains \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent Pure-Stdlib Numerical and Cholesky Verification}
+
+To provide dual assurance sharing zero code with Lean~4 or external numerical packages, we implemented a standalone Python~3 verifier (\code{scripts/01_verify_artifact.py}) using exclusively the Python standard library. It builds a complex Hermitian matrix engine from scratch---Gauss--Jordan inversion for $A_\infty = (I - A)^{-1}$, complex Cholesky factorization $Y = L L^*$ for strict positive-definiteness certification, and a complex Hermitian Jacobi eigensolver to compute exact generalized maxima $\gamma(X, Y) = \max(1, \lambda_{\max}(L^{-1} X (L^*)^{-1}))$ to $10^{-14}$ precision.
+
+Running in $0.085\text{ s}$ total (archived in \code{reports/verification_report.json}), the verifier certifies static Lean hygiene together with $12$ diverse complex Hermitian and real symmetric matrix pairs across dimensions $n \in \{2, 3, 4\}$ over $12$ truncation horizons $t \in \{0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20\}$:
+\begin{itemize}
+  \item $144$ pair-horizon checks of the two-sided inequality~\eqref{eq:main-twosided} (maximum lower/upper violation: $0.0$; maximum Frobenius error of $A_t = (I - A^{t+1})(I - A)^{-1}$: $< 10^{-14}$);
+  \item $1{,}152$ independent Loewner-order checks verifying all four inequalities of Theorem~\ref{thm:partial-bounds} for both $A$ and $B$ at every horizon;
+  \item $300$ direct Cholesky certificates verifying \code{IsLeast} attainment: $(g + 10^{-10}) Y - X \succ 0$ succeeds while $(g - 10^{-7}) Y - X \not\succ 0$ fails whenever $g > 1$;
+  \item Exact reproduction of boundary saturation (\code{sharp_lower_2x2_B_zero}, minimum lower margin $0.0$), hypothesis redundancy (\code{hypothesis_redundant_3x3} with minimal $\varepsilon = 3.7993 > 1$), high-norm regimes ($\|A\|_2 = 0.92$, $\|B\|_2 = 0.94$), and two explicitly non-monotone pairs with $\varepsilon < 1$: the rational Pythagorean $2 \times 2$ pair of Example~\ref{ex:pythagorean} and a fully coupled dense complex Hermitian $4 \times 4$ pair (\code{nonmonotone_complex_4x4}, peaking at $g_{12} = 1.152161 > g_\infty = 1.144034$).
+\end{itemize}
+Figure~\ref{fig:envelope} visualizes the exact trajectory of Example~\ref{ex:pythagorean} inside the multiplicative envelope~\eqref{eq:main-twosided}, and Table~\ref{tab:suite} summarizes the $12$-pair verification suite.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % ==================== LEFT PANEL: Full Envelope ====================
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    % Coordinate mapping: t in [0,20] -> x in [0, 6.2] (scale 0.31)
+    %                     y in [0.2, 2.4] -> y_pt in [0, 4.4] (scale 2.0 per unit, offset -0.2)
+    \def\sx{0.31}
+    \def\sy{2.0}
+    \def\ymin{0.2}
+
+    % Clip region for curves
+    \begin{scope}
+      \clip (0,0) rectangle (6.2, 4.4);
+      % Shaded envelope between lower bound and upper bound
+      \fill[teal!14]
+        (0*\sx, {(0.3299-\ymin)*\sy}) --
+        (1*\sx, {(0.5608-\ymin)*\sy}) --
+        (2*\sx, {(0.7224-\ymin)*\sy}) --
+        (3*\sx, {(0.8356-\ymin)*\sy}) --
+        (4*\sx, {(0.9148-\ymin)*\sy}) --
+        (5*\sx, {(0.9702-\ymin)*\sy}) --
+        (6*\sx, {(1.0090-\ymin)*\sy}) --
+        (7*\sx, {(1.0362-\ymin)*\sy}) --
+        (8*\sx, {(1.0552-\ymin)*\sy}) --
+        (9*\sx, {(1.0685-\ymin)*\sy}) --
+        (10*\sx, {(1.0778-\ymin)*\sy}) --
+        (11*\sx, {(1.0843-\ymin)*\sy}) --
+        (12*\sx, {(1.0889-\ymin)*\sy}) --
+        (14*\sx, {(1.0943-\ymin)*\sy}) --
+        (16*\sx, {(1.0970-\ymin)*\sy}) --
+        (18*\sx, {(1.0983-\ymin)*\sy}) --
+        (20*\sx, {(1.0990-\ymin)*\sy}) --
+        (20*\sx, {(1.1098-\ymin)*\sy}) --
+        (18*\sx, {(1.1156-\ymin)*\sy}) --
+        (16*\sx, {(1.1249-\ymin)*\sy}) --
+        (14*\sx, {(1.1397-\ymin)*\sy}) --
+        (12*\sx, {(1.1635-\ymin)*\sy}) --
+        (11*\sx, {(1.1807-\ymin)*\sy}) --
+        (10*\sx, {(1.2029-\ymin)*\sy}) --
+        (9*\sx, {(1.2318-\ymin)*\sy}) --
+        (8*\sx, {(1.2700-\ymin)*\sy}) --
+        (7*\sx, {(1.3212-\ymin)*\sy}) --
+        (6*\sx, {(1.3914-\ymin)*\sy}) --
+        (5*\sx, {(1.4902-\ymin)*\sy}) --
+        (4*\sx, {(1.6355-\ymin)*\sy}) --
+        (3*\sx, {(1.8624-\ymin)*\sy}) --
+        (2*\sx, {(2.2532-\ymin)*\sy}) --
+        (1.6*\sx, 4.4) -- (0, 4.4) -- cycle;
+
+      % Light horizontal grid
+      \foreach \yv in {0.5, 1.0, 1.5, 2.0} {
+        \draw[black!12, thin] (0, {(\yv-\ymin)*\sy}) -- (6.2, {(\yv-\ymin)*\sy});
+      }
+      % Dashed asymptote g_inf = 1.099566
+      \draw[black!55, densely dashed, semithick] (0, {(1.0996-\ymin)*\sy}) -- (6.2, {(1.0996-\ymin)*\sy});
+
+      % Upper bound curve g_inf / (1 - ||B||^{t+1})
+      \draw[teal!70!black, thick]
+        (1.75*\sx, 4.4) --
+        (2*\sx, {(2.2532-\ymin)*\sy}) --
+        (3*\sx, {(1.8624-\ymin)*\sy}) --
+        (4*\sx, {(1.6355-\ymin)*\sy}) --
+        (5*\sx, {(1.4902-\ymin)*\sy}) --
+        (6*\sx, {(1.3914-\ymin)*\sy}) --
+        (7*\sx, {(1.3212-\ymin)*\sy}) --
+        (8*\sx, {(1.2700-\ymin)*\sy}) --
+        (9*\sx, {(1.2318-\ymin)*\sy}) --
+        (10*\sx, {(1.2029-\ymin)*\sy}) --
+        (12*\sx, {(1.1635-\ymin)*\sy}) --
+        (14*\sx, {(1.1397-\ymin)*\sy}) --
+        (16*\sx, {(1.1249-\ymin)*\sy}) --
+        (18*\sx, {(1.1156-\ymin)*\sy}) --
+        (20*\sx, {(1.1098-\ymin)*\sy});
+
+      % Lower bound curve (1 - ||A||^{t+1}) * g_inf
+      \draw[orange!80!black, thick]
+        (0*\sx, {(0.3299-\ymin)*\sy}) --
+        (1*\sx, {(0.5608-\ymin)*\sy}) --
+        (2*\sx, {(0.7224-\ymin)*\sy}) --
+        (3*\sx, {(0.8356-\ymin)*\sy}) --
+        (4*\sx, {(0.9148-\ymin)*\sy}) --
+        (5*\sx, {(0.9702-\ymin)*\sy}) --
+        (6*\sx, {(1.0090-\ymin)*\sy}) --
+        (7*\sx, {(1.0362-\ymin)*\sy}) --
+        (8*\sx, {(1.0552-\ymin)*\sy}) --
+        (9*\sx, {(1.0685-\ymin)*\sy}) --
+        (10*\sx, {(1.0778-\ymin)*\sy}) --
+        (12*\sx, {(1.0889-\ymin)*\sy}) --
+        (14*\sx, {(1.0943-\ymin)*\sy}) --
+        (16*\sx, {(1.0970-\ymin)*\sy}) --
+        (18*\sx, {(1.0983-\ymin)*\sy}) --
+        (20*\sx, {(1.0990-\ymin)*\sy});
+
+      % Exact gamma_t trajectory
+      \draw[blue!75!black, very thick]
+        (0*\sx, {(1.0000-\ymin)*\sy}) --
+        (1*\sx, {(1.0391-\ymin)*\sy}) --
+        (2*\sx, {(1.0676-\ymin)*\sy}) --
+        (3*\sx, {(1.0862-\ymin)*\sy}) --
+        (4*\sx, {(1.0973-\ymin)*\sy}) --
+        (5*\sx, {(1.1034-\ymin)*\sy}) --
+        (6*\sx, {(1.1064-\ymin)*\sy}) --
+        (8*\sx, {(1.1077-\ymin)*\sy}) --
+        (10*\sx, {(1.1066-\ymin)*\sy}) --
+        (12*\sx, {(1.1050-\ymin)*\sy}) --
+        (16*\sx, {(1.1023-\ymin)*\sy}) --
+        (20*\sx, {(1.1008-\ymin)*\sy});
+    \end{scope}
+
+    % Axes & ticks
+    \draw[thick] (0,0) rectangle (6.2, 4.4);
+    \foreach \xt in {0, 4, 8, 12, 16, 20} {
+      \draw (\xt*\sx, 0) -- (\xt*\sx, -0.1) node[below] {\xt};
+    }
+    \foreach \yv in {0.5, 1.0, 1.5, 2.0} {
+      \draw (0, {(\yv-\ymin)*\sy}) -- (-0.1, {(\yv-\ymin)*\sy}) node[left] {\yv};
+    }
+    \node[below=10pt] at (3.1, 0) {Truncation horizon $t$};
+    \node[rotate=90] at (-0.88, 2.2) {Loewner factor};
+    \node[above=2pt, font=\scriptsize\bfseries] at (3.1, 4.4) {(a) Full two-sided envelope~\eqref{eq:main-twosided}};
+
+    % Direct curve labels
+    \node[teal!65!black, anchor=west] at (2.1, 3.65) {$g_\infty / (1 - \|B\|_2^{t+1})$};
+    \node[blue!75!black, anchor=west] at (2.4, 2.35) {exact $g_t$};
+    \node[orange!75!black, anchor=west] at (1.5, 0.85) {$(1 - \|A\|_2^{t+1})\,g_\infty$};
+  \end{scope}
+
+  % ==================== RIGHT PANEL: Zoomed Non-Monotone Overshoot ====================
+  \begin{scope}[xshift=7.7cm, yshift=0cm]
+    % t in [0,20] -> x in [0, 6.2] (scale 0.31)
+    % y in [0.995, 1.115] -> y_pt in [0, 4.4] (scale 4.4 / 0.12 = 36.6667)
+    \def\sx{0.31}
+    \def\syz{36.6667}
+    \def\yzmin{0.995}
+
+    \begin{scope}
+      \clip (0,0) rectangle (6.2, 4.4);
+      \foreach \yv in {1.00, 1.04, 1.08, 1.10} {
+        \draw[black!12, thin] (0, {(\yv-\yzmin)*\syz}) -- (6.2, {(\yv-\yzmin)*\syz});
+      }
+      % Overshoot shaded zone above g_inf
+      \fill[red!12]
+        (4.42*\sx, {(1.099566-\yzmin)*\syz}) --
+        (5*\sx, {(1.103351-\yzmin)*\syz}) --
+        (6*\sx, {(1.106372-\yzmin)*\syz}) --
+        (7*\sx, {(1.107570-\yzmin)*\syz}) --
+        (8*\sx, {(1.107727-\yzmin)*\syz}) --
+        (9*\sx, {(1.107310-\yzmin)*\syz}) --
+        (10*\sx, {(1.106607-\yzmin)*\syz}) --
+        (12*\sx, {(1.104965-\yzmin)*\syz}) --
+        (14*\sx, {(1.103470-\yzmin)*\syz}) --
+        (16*\sx, {(1.102285-\yzmin)*\syz}) --
+        (18*\sx, {(1.101420-\yzmin)*\syz}) --
+        (20*\sx, {(1.100808-\yzmin)*\syz}) --
+        (20*\sx, {(1.099566-\yzmin)*\syz}) -- cycle;
+
+      % Dashed asymptote g_inf
+      \draw[black!65, densely dashed, thick] (0, {(1.099566-\yzmin)*\syz}) -- (6.2, {(1.099566-\yzmin)*\syz});
+
+      % Exact gamma_t curve with markers
+      \draw[blue!75!black, very thick]
+        (0*\sx, {(1.00000-\yzmin)*\syz}) --
+        (1*\sx, {(1.03913-\yzmin)*\syz}) --
+        (2*\sx, {(1.06763-\yzmin)*\syz}) --
+        (3*\sx, {(1.08621-\yzmin)*\syz}) --
+        (4*\sx, {(1.09727-\yzmin)*\syz}) --
+        (5*\sx, {(1.10335-\yzmin)*\syz}) --
+        (6*\sx, {(1.10637-\yzmin)*\syz}) --
+        (7*\sx, {(1.10757-\yzmin)*\syz}) --
+        (8*\sx, {(1.10773-\yzmin)*\syz}) --
+        (9*\sx, {(1.10731-\yzmin)*\syz}) --
+        (10*\sx, {(1.10661-\yzmin)*\syz}) --
+        (12*\sx, {(1.10496-\yzmin)*\syz}) --
+        (14*\sx, {(1.10347-\yzmin)*\syz}) --
+        (16*\sx, {(1.10228-\yzmin)*\syz}) --
+        (18*\sx, {(1.10142-\yzmin)*\syz}) --
+        (20*\sx, {(1.10081-\yzmin)*\syz});
+
+      \foreach \tx/\ty in {0/1.00000, 1/1.03913, 2/1.06763, 3/1.08621, 4/1.09727, 5/1.10335, 6/1.10637, 8/1.10773, 10/1.10661, 12/1.10496, 16/1.10228, 20/1.10081} {
+        \fill[blue!75!black] (\tx*\sx, {(\ty-\yzmin)*\syz}) circle (1.3pt);
+      }
+      % Highlight peak at t=8
+      \fill[red!75!black] (8*\sx, {(1.10773-\yzmin)*\syz}) circle (2.2pt);
+    \end{scope}
+
+    % Axes & ticks
+    \draw[thick] (0,0) rectangle (6.2, 4.4);
+    \foreach \xt in {0, 4, 8, 12, 16, 20} {
+      \draw (\xt*\sx, 0) -- (\xt*\sx, -0.1) node[below] {\xt};
+    }
+    \foreach \yv/\yl in {1.00/1.00, 1.04/1.04, 1.08/1.08, 1.10/1.10} {
+      \draw (0, {(\yv-\yzmin)*\syz}) -- (-0.1, {(\yv-\yzmin)*\syz}) node[left] {\yl};
+    }
+    \node[below=10pt] at (3.1, 0) {Truncation horizon $t$};
+    \node[above=2pt, font=\scriptsize\bfseries] at (3.1, 4.4) {(b) Zoom: non-monotone overshoot ($n=2$)};
+
+    % Annotations
+    \draw[->, red!75!black, semithick] (3.45, 2.55) -- ({8*\sx + 0.06}, {(1.10773-\yzmin)*\syz - 0.08});
+    \node[red!75!black, align=left, anchor=west] at (2.8, 2.15) {Peak $g_8 = 1.10773$\\($+0.00816$ above $g_\infty$)};
+    \node[black!70, anchor=east] at (6.05, {(1.099566-\yzmin)*\syz - 0.30}) {$g_\infty = 1.09957$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Exact verification trajectory for the rational Pythagorean $9$--$40$--$41$ pair of Example~\ref{ex:pythagorean} ($\|A\|_2 = 0.70$, $\|B\|_2 = 0.80$, $\varepsilon \approx 0.7524 < 1$). \textbf{(a)}~The finite-horizon factor $g_t$ remains strictly inside the shaded two-sided envelope $\bigl[(1 - \|A\|_2^{t+1}) g_\infty,\; g_\infty / (1 - \|B\|_2^{t+1})\bigr]$ at every $t$. \textbf{(b)}~Magnified view revealing strict non-monotonicity: $g_t$ crosses above $g_\infty$ at $t = 5$, peaks at $g_8 \approx 1.10773$, and descends back toward $g_\infty \approx 1.09957$.}
+\label{fig:envelope}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the $12$-pair independent verification suite (\code{scripts/01_verify_artifact.py}, $144$ pair-horizon checks, $1{,}152$ Loewner checks, $300$ Cholesky certificates, $0$ violations). Commutator norm is $\|AB - BA\|_F$; $\varepsilon_{\min}$ is the smallest $\varepsilon \ge 0$ satisfying~\eqref{eq:eps-approx}.}
+\label{tab:suite}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrrrrrcc@{}}
+\toprule
+Test Pair (\tcode{verification_report.json}) & $n$ & $\|A\|_2$ & $\|B\|_2$ & $\|AB-BA\|_F$ & $\varepsilon_{\min}$ & $g_\infty$ & Non-mono. & Status \\
+\midrule
+\tcode{commuting_2x2_diag} & $2$ & $0.70$ & $0.65$ & $0.000$ & $0.1429$ & $1.1667$ & No & PASS \\
+\tcode{sharp_lower_2x2_B_zero} & $2$ & $0.80$ & $0.00$ & $0.000$ & $0.8000$ & $5.0000$ & No & PASS \\
+\tcode{sharp_upper_2x2_near_tight} & $2$ & $0.10$ & $0.85$ & $0.000$ & $5.6667$ & $1.1111$ & No & PASS \\
+\tcode{noncommuting_real_2x2} & $2$ & $0.75$ & $0.68$ & $0.184$ & $0.5367$ & $2.0900$ & No & PASS \\
+\tcode{noncommuting_complex_2x2} & $2$ & $0.82$ & $0.76$ & $0.259$ & $1.2134$ & $2.7776$ & No & PASS \\
+\tcode{noncommuting_complex_3x3} & $3$ & $0.80$ & $0.75$ & $0.218$ & $1.2499$ & $2.7370$ & No & PASS \\
+\tcode{nonmonotone_rational_2x2} & $2$ & $0.70$ & $0.80$ & $0.100$ & $0.7524$ & $1.0996$ & \textbf{Yes} & PASS \\
+\tcode{noncommuting_complex_4x4_eps_close} & $4$ & $0.82$ & $0.80$ & $0.066$ & $0.2524$ & $1.3377$ & No & PASS \\
+\tcode{nonmonotone_complex_4x4} & $4$ & $0.78$ & $0.85$ & $0.095$ & $0.7978$ & $1.1440$ & \textbf{Yes} & PASS \\
+\tcode{high_norm_complex_3x3} & $3$ & $0.92$ & $0.94$ & $0.268$ & $3.6661$ & $3.0356$ & No & PASS \\
+\tcode{hypothesis_redundant_3x3} & $3$ & $0.85$ & $0.85$ & $0.444$ & $3.7993$ & $4.9241$ & No & PASS \\
+\tcode{eps_close_noncommuting_4x4} & $4$ & $0.85$ & $0.86$ & $0.039$ & $0.2544$ & $1.3413$ & No & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) queried five primary sources directly:
+\begin{enumerate}
+  \item At commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, the formal statement \code{statements/mo-281713.lean} (merged via PR~\#127285 by \code{@marcusbuffett}) is present while \code{proofs/mo-281713.lean} is absent.
+  \item The live \code{lefttosolve.com/api/pending} endpoint experienced transient HTTP~503 availability during the run; a direct primary-source query against the GitHub pull-request index of \code{lefttosolve2/open-math-agents} confirmed that our submission PR~\#185284 (\code{h1neolzr7f}, \code{2026-12-02T20:46:30Z}) is the earliest open proof pull request for \code{proofs/mo-281713.lean}.
+  \item Queries against the Zenodo REST API, arXiv Atom API, and OpenAlex API returned zero published preprints providing a formally verified proof of MathOverflow Question~281713.
+\end{enumerate}
+
+For full methodological transparency, AI-assisted formalization, verification scripting, and manuscript preparation tools were employed during proof engineering and drafting; mathematical validity rests exclusively on the Lean~4 kernel proof and the independent pure-Python verification suite. All source code, Lean files, and JSON audit reports are publicly archived at \href{https://github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner}{\code{github.com/h1neolzr7f/matrix-neumann-partial-sum-loewner}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+We have established a concise, completely machine-checked proof in Lean~4 of the two-sided multiplicative Loewner-order comparison~\eqref{eq:main-twosided} and exact infimum attainment for truncated matrix Neumann series (\code{OMA.S_mo_281713.main}). Beyond settling the formalized MathOverflow~281713 theorem in $390$ lines of Lean~4 without invoking any axioms beyond the standard foundations, our analysis highlights three takeaways for matrix analysis and formalization:
+\begin{enumerate}
+  \item \textbf{Modular spectral-cone blueprint:} Combining Mathlib's \code{IsHermitian.spectral_theorem} with $C^*$-norm unitary invariance and pointwise-closed quadratic-form intersections yields a short, reusable pattern for formalizing Loewner-order inequalities and generalized-eigenvalue infima in Lean~4.
+  \item \textbf{Structural separation of hypotheses:} The multiplicative truncation comparison between $g_t$ and $g_\infty$ depends solely on $0 \preceq A, B$ and $\|A\|_2, \|B\|_2 < 1$; the $\varepsilon$-spectral approximation~\eqref{eq:eps-approx} plays a separate role in controlling $g_\infty$ via operator antitonicity of inversion.
+  \item \textbf{Open near-singular direction:} While~\eqref{eq:main-twosided} is constant-free and sharp at the boundary, characterizing the maximum possible overshoot $\sup_{t \ge 0} (g_t - g_\infty)$ as a function of $\varepsilon$ and the commutator $[A, B]$---especially in the near-singular regime $\|A\|_2, \|B\|_2 \to 1$ raised by \code{Daniel86}~\cite{mo281713}---remains an intriguing open problem in non-commutative matrix analysis.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank \code{Daniel86} for posing MathOverflow Question~281713~\cite{mo281713}, \code{RaphaelB4} and \code{user100927} for their insightful comment discussion on MathOverflow, \code{@marcusbuffett} for formalizing \code{OMA.S_mo_281713.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\footnotesize
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}
